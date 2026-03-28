@@ -1,0 +1,77 @@
+/* SPACING SYSTEM (px) 2 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80 / 96 /
+      128 FONT SIZE SYSTEM (px) 10 / 12 / 14 / 16 / 18 / 20 / 24 / 30 / 36 / 44 /
+      52 / 62 / 74 / 86 / 98 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Rubik", sans-serif;
+}
+
+a,
+a:visited,
+a:hover {
+  color: black;
+  text-decoration: none;
+}
+
+p {
+  font-size: 16px;
+}
+body {
+  margin: 40px auto;
+  padding: 0 50px;
+}
+
+.menu-icons {
+  height: 24px;
+}
+.stats,
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+
+.logout {
+  color: #c92a2a;
+}
+
+.logout:hover {
+  background-color: #ffe3e3;
+}
+
+.stats:hover {
+  background-color: #f1f3f5;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #dee2e6;
+  margin: 4px 0;
+}
+
+.container {
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  border-radius: 12px;
+  background-color: #fff;
+
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 48px;
+}
+.container.open {
+  display: flex;
+}

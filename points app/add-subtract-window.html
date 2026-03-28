@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="add-subtract-window.css" />
+    <title>Add Subtract Points</title>
+  </head>
+
+  <body>
+    <div id="update-points-container">
+      <div class="modal-overlay open" id="modal-overlay">
+        <div class="modal-panel" id="modal-panel">
+          <header>
+            <!-- shows which team is currently selected -->
+            <div class="top">
+              <div class="selection">
+                <p>🏙️</p>
+                <div class="selection-name">
+                  <p>Selected Team</p>
+                  <p id="modal-team-name">Cairo</p>
+                </div>
+              </div>
+              <button class="modal-close" id="modal-close" title="Close">
+                ✕
+              </button>
+            </div>
+            <div class="main-btns">
+              <div class="left">
+                <button
+                  class="add-points btn-add-sub mode-btn active"
+                  id="add-mode-btn"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="plus-icon round-icon"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                    />
+                  </svg>
+                  <p>Add points</p>
+                </button>
+              </div>
+              <div class="right">
+                <button
+                  class="subtract-points btn-add-sub mode-btn subtract"
+                  id="subtract-mode-btn"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="round-icon minus-icon"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                    />
+                  </svg>
+                  <p>Subtract points</p>
+                </button>
+              </div>
+            </div>
+            <div class="form-title">
+              <p id="action-title">Update Points</p>
+              <p id="action-badge"></p>
+            </div>
+          </header>
+
+          <form class="form-container" id="points-form">
+            <div class="form-group">
+              <div>
+                <label>POINTS AMOUNT</label>
+              </div>
+              <input
+                type="number"
+                id="points-amount"
+                class="form-input"
+                name="points-amount"
+                placeholder="e.g. 10, 50, 100, "
+                required
+              />
+              <div class="points-buttons">
+                <button type="button" class="points-btn">+10</button>
+                <button type="button" class="points-btn">+50</button>
+                <button type="button" class="points-btn">+100</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <div>
+                <label>REASON</label>
+              </div>
+              <input
+                type="text"
+                id="reason"
+                class="form-input reason"
+                name="reason"
+                placeholder="Why are you adding / subtrcting these points?"
+                required
+              />
+            </div>
+            <div class="update-points-or-cancel-btns">
+              <button type="button" class="cancel-btn" id="cancel-btn">
+                Cancel
+              </button>
+              <button type="submit" class="action-btn" id="action-btn">
+                Update Points
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="add-subtract-window.js"></script>
+  </body>
+</html>

@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Points Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /*
+            SPACING SYSTEM (px)
+            2 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80 / 96 / 128
+
+            FONT SIZE SYSTEM (px)
+            10 / 12 / 14 / 16 / 18 / 20 / 24 / 30 / 36 / 44 / 52 / 62 / 74 / 86 / 98
+            */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        width: 500px;
+        margin: 40px auto;
+        font-family: "Rubik", sans-serif;
+        background-color: #f1f3f5;
+      }
+
+      /* Header Section */
+      .header-section {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 24px;
+        padding: 0 24px;
+      }
+
+      .profile-pic {
+        height: 48px;
+        width: 48px;
+        border-radius: 16px;
+        object-fit: cover;
+        background-color: #e9ecef;
+      }
+
+      .greeting-text {
+        color: #868e96;
+        font-size: 14px;
+      }
+
+      .user-name {
+        font-size: 20px;
+        font-weight: 600;
+        color: #212529;
+      }
+
+      .menu-container {
+        width: 40px;
+        height: 40px;
+        margin-left: auto;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background-color: #e9ecef;
+        transition: background-color 0.2s;
+      }
+
+      .menu-container:hover {
+        background-color: #ced4da;
+      }
+
+      .menu-icon {
+        width: 24px;
+        height: 24px;
+        color: #495057;
+      }
+
+      /* Points Actions */
+      .actions-container {
+        padding: 0 24px;
+        margin-bottom: 32px;
+      }
+
+      .actions-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: #868e96;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 12px;
+      }
+
+      .action-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px;
+        border: none;
+        border-radius: 16px;
+        font-size: 16px;
+        font-weight: 500;
+        font-family: "Rubik", sans-serif;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: white;
+      }
+
+      .action-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .add-btn {
+        background-color: #2f9e44;
+      }
+
+      .add-btn:hover {
+        background-color: #2b8a3e;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(47, 158, 68, 0.3);
+      }
+
+      .subtract-btn {
+        background-color: #e03131;
+      }
+
+      .subtract-btn:hover {
+        background-color: #c92a2a;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(224, 49, 49, 0.3);
+      }
+
+      /* Teams Section */
+      .teams-section {
+        padding: 0 24px;
+      }
+
+      .teams-header {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .teams-header h1 {
+        font-size: 24px;
+        font-weight: 600;
+        color: #212529;
+      }
+
+      .team-count {
+        color: #868e96;
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      /* Teams Grid */
+      .teams-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .team-card {
+        background-color: white;
+        border-radius: 20px;
+        padding: 20px 16px;
+        transition: all 0.2s;
+        cursor: pointer;
+        border: 2px solid transparent;
+      }
+
+      .team-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        border-color: #2f9e44;
+      }
+
+      .team-card.selected {
+        border-color: #2f9e44;
+        background-color: #f8f9fa;
+      }
+
+      .team-image {
+        width: 80px;
+        height: 80px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+        object-fit: cover;
+        background-color: #f1f3f5;
+      }
+
+      .team-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .team-name {
+        font-size: 18px;
+        font-weight: 600;
+        color: #212529;
+      }
+
+      .team-points {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2f9e44;
+      }
+
+      .points-label {
+        font-size: 12px;
+        color: #868e96;
+        font-weight: 400;
+        margin-left: 4px;
+      }
+
+      /* Add Team Button */
+      .add-team-container {
+        padding: 0 24px;
+        margin-top: 16px;
+      }
+
+      .add-team-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 16px;
+        background-color: white;
+        border: 2px dashed #ced4da;
+        border-radius: 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: "Rubik", sans-serif;
+      }
+
+      .add-team-btn:hover {
+        border-color: #2f9e44;
+        background-color: #ebfbee;
+        transform: translateY(-2px);
+      }
+
+      .add-team-btn svg {
+        width: 24px;
+        height: 24px;
+        color: #2f9e44;
+      }
+
+      .add-team-btn p {
+        font-size: 16px;
+        font-weight: 500;
+        color: #2f9e44;
+      }
+
+      /* Quick Actions Bar */
+      .quick-actions {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 450px;
+        background-color: white;
+        border-radius: 100px;
+        padding: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        display: flex;
+        gap: 8px;
+        z-index: 100;
+      }
+
+      .quick-action-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 12px;
+        border: none;
+        border-radius: 100px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: "Rubik", sans-serif;
+        cursor: pointer;
+        transition: all 0.2s;
+        background-color: #f8f9fa;
+        color: #495057;
+      }
+
+      .quick-action-btn:hover {
+        background-color: #e9ecef;
+      }
+
+      .quick-action-btn.primary {
+        background-color: #2f9e44;
+        color: white;
+      }
+
+      .quick-action-btn.primary:hover {
+        background-color: #2b8a3e;
+      }
+
+      .quick-action-btn.danger {
+        color: #e03131;
+      }
+
+      .quick-action-btn.danger:hover {
+        background-color: #ffe3e3;
+      }
+
+      .quick-action-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        align-items: center;
+        justify-content: center;
+        z-index: 200;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background-color: white;
+        width: 400px;
+        border-radius: 24px;
+        padding: 24px;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .modal-header h3 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #212529;
+      }
+
+      .close-modal {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 24px;
+        color: #868e96;
+      }
+
+      .point-input {
+        width: 100%;
+        padding: 16px;
+        font-size: 18px;
+        font-family: "Rubik", sans-serif;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        outline: none;
+      }
+
+      .point-input:focus {
+        border-color: #2f9e44;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 48px 24px;
+        background-color: white;
+        border-radius: 24px;
+        grid-column: span 2;
+      }
+
+      .empty-state svg {
+        width: 64px;
+        height: 64px;
+        color: #ced4da;
+        margin-bottom: 16px;
+      }
+
+      .empty-state p {
+        color: #868e96;
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+
+      /* Loading State */
+      .loading {
+        text-align: center;
+        padding: 48px;
+        grid-column: span 2;
+        color: #868e96;
+      }
+
+      /* Responsive */
+      @media (max-width: 500px) {
+        body {
+          width: 100%;
+          margin: 20px auto;
+        }
+
+        .quick-actions {
+          width: 90%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header-section">
+      <img
+        class="profile-pic"
+        src="pfp.png"
+        alt="profile picture"
+        onerror="
+          this.src =
+            'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'48\' height=\'48\' viewBox=\'0 0 24 24\' fill=\'%23868e96\'%3E%3Cpath d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/%3E%3C/svg%3E'
+        "
+      />
+      <div>
+        <p class="greeting-text">Welcome back</p>
+        <p class="user-name">Pola Mankarious</p>
+      </div>
+      <div class="menu-container">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="menu-icon"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Points Actions -->
+    <div class="actions-container">
+      <p class="actions-title">Quick Actions</p>
+      <div class="action-buttons">
+        <button class="action-btn add-btn" id="addPointsBtn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+            />
+          </svg>
+          Add Points
+        </button>
+        <button class="action-btn subtract-btn" id="subtractPointsBtn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+            />
+          </svg>
+          Subtract Points
+        </button>
+      </div>
+    </div>
+
+    <!-- Teams Section -->
+    <div class="teams-section">
+      <div class="teams-header">
+        <h1>All Teams</h1>
+        <span class="team-count" id="teamCount">(0 teams)</span>
+      </div>
+
+      <!-- Teams Grid -->
+      <div class="teams-grid" id="teamsGrid">
+        <!-- Teams will be dynamically inserted here -->
+        <div class="empty-state" id="emptyState">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
+            />
+          </svg>
+          <p>No teams yet. Create your first team!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Team Button -->
+    <div class="add-team-container">
+      <button
+        class="add-team-btn"
+        onclick="window.location.href = 'add-team.html'"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 4.5v15m7.5-7.5h-15"
+          />
+        </svg>
+        <p>Add New Team</p>
+      </button>
+    </div>
+
+    <!-- Quick Actions Bar (Fixed at bottom) -->
+    <div class="quick-actions" id="quickActions">
+      <button class="quick-action-btn" id="selectAllBtn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          width="16"
+          height="16"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+          />
+        </svg>
+        Select All
+      </button>
+      <button class="quick-action-btn" id="deselectAllBtn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          width="16"
+          height="16"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M18.364 18.364A9 9 0 0 0 5.636 5.636m12.728 12.728A9 9 0 0 1 5.636 5.636m12.728 12.728L5.636 5.636"
+          />
+        </svg>
+        Deselect All
+      </button>
+      <button class="quick-action-btn primary" id="bulkAddBtn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          width="16"
+          height="16"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+          />
+        </svg>
+        Bulk Add
+      </button>
+    </div>
+
+    <!-- Points Modal -->
+    <div class="modal" id="pointsModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalTitle">Add Points</h3>
+          <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+        <input
+          type="number"
+          class="point-input"
+          id="pointAmount"
+          placeholder="Enter points"
+          min="1"
+          value="10"
+        />
+        <div class="modal-actions">
+          <button class="action-btn add-btn" id="confirmPointsBtn">
+            Confirm
+          </button>
+          <button class="action-btn subtract-btn" id="cancelModalBtn">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sample data - In real app, this would come from your backend
+      let teams = [
+        {
+          id: 1,
+          name: "Cairo",
+          points: 5250,
+          image: "cairo.jpg",
+          fallbackColor: "#f08c00",
+        },
+        {
+          id: 2,
+          name: "Suez",
+          points: 4950,
+          image: "suez.jpg",
+          fallbackColor: "#2f9e44",
+        },
+        {
+          id: 3,
+          name: "Giza",
+          points: 4000,
+          image: "pyramids.jpg",
+          fallbackColor: "#e03131",
+        },
+        {
+          id: 4,
+          name: "Alexandria",
+          points: 3750,
+          image: "alex.jpg",
+          fallbackColor: "#364fc7",
+        },
+      ];
+
+      let selectedTeams = new Set();
+      let currentAction = "add"; // 'add' or 'subtract'
+
+      // DOM Elements
+      const teamsGrid = document.getElementById("teamsGrid");
+      const teamCount = document.getElementById("teamCount");
+      const emptyState = document.getElementById("emptyState");
+      const addPointsBtn = document.getElementById("addPointsBtn");
+      const subtractPointsBtn = document.getElementById("subtractPointsBtn");
+      const selectAllBtn = document.getElementById("selectAllBtn");
+      const deselectAllBtn = document.getElementById("deselectAllBtn");
+      const bulkAddBtn = document.getElementById("bulkAddBtn");
+      const pointsModal = document.getElementById("pointsModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const pointAmount = document.getElementById("pointAmount");
+      const confirmPointsBtn = document.getElementById("confirmPointsBtn");
+      const closeModal = document.getElementById("closeModal");
+      const cancelModalBtn = document.getElementById("cancelModalBtn");
+
+      // Render teams
+      function renderTeams() {
+        if (teams.length === 0) {
+          teamsGrid.innerHTML = `
+            <div class="empty-state">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+              </svg>
+              <p>No teams yet. Create your first team!</p>
+              <button class="add-team-btn" style="width: auto; margin: 0 auto;" onclick="window.location.href='add-team.html'">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <p>Add New Team</p>
+              </button>
+            </div>
+          `;
+          teamCount.textContent = "(0 teams)";
+          return;
+        }
+
+        let html = "";
+        teams.forEach((team) => {
+          const isSelected = selectedTeams.has(team.id);
+          html += `
+            <div class="team-card ${isSelected ? "selected" : ""}" data-team-id="${team.id}" onclick="toggleTeam(${team.id})">
+              <img class="team-image" 
+                   src="${team.image}" 
+                   alt="${team.name}"
+                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\' viewBox=\'0 0 24 24\' fill=\'%23${team.fallbackColor.substring(1)}\'%3E%3Ctext x=\'4\' y=\'18\' font-size=\'14\' fill=\'white\'%3E${team.name.substring(0, 2)}%3C/text%3E%3C/svg%3E'">
+              <div class="team-info">
+                <span class="team-name">${team.name}</span>
+                <span class="team-points">${team.points.toLocaleString()}<span class="points-label">pts</span></span>
+              </div>
+            </div>
+          `;
+        });
+
+        teamsGrid.innerHTML = html;
+        teamCount.textContent = `(${teams.length} ${teams.length === 1 ? "team" : "teams"})`;
+
+        // Update quick actions based on selection
+        updateQuickActions();
+      }
+
+      // Toggle team selection
+      window.toggleTeam = function (teamId) {
+        if (selectedTeams.has(teamId)) {
+          selectedTeams.delete(teamId);
+        } else {
+          selectedTeams.add(teamId);
+        }
+        renderTeams();
+      };
+
+      // Select all teams
+      selectAllBtn.addEventListener("click", () => {
+        teams.forEach((team) => selectedTeams.add(team.id));
+        renderTeams();
+      });
+
+      // Deselect all teams
+      deselectAllBtn.addEventListener("click", () => {
+        selectedTeams.clear();
+        renderTeams();
+      });
+
+      // Update quick actions based on selection
+      function updateQuickActions() {
+        const hasSelection = selectedTeams.size > 0;
+        bulkAddBtn.disabled = !hasSelection;
+        bulkAddBtn.style.opacity = hasSelection ? "1" : "0.5";
+      }
+
+      // Open modal for points
+      function openModal(action) {
+        currentAction = action;
+        modalTitle.textContent =
+          action === "add" ? "Add Points" : "Subtract Points";
+        pointAmount.placeholder =
+          action === "add" ? "Enter points to add" : "Enter points to subtract";
+        pointAmount.value = 10;
+        pointsModal.classList.add("active");
+      }
+
+      // Close modal
+      function closeModalFn() {
+        pointsModal.classList.remove("active");
+      }
+
+      // Handle points action
+      function handlePointsAction() {
+        const amount = parseInt(pointAmount.value);
+
+        if (isNaN(amount) || amount <= 0) {
+          alert("Please enter a valid positive number");
+          return;
+        }
+
+        if (selectedTeams.size === 0) {
+          alert("Please select at least one team");
+          closeModalFn();
+          return;
+        }
+
+        // Update points for selected teams
+        teams = teams.map((team) => {
+          if (selectedTeams.has(team.id)) {
+            const newPoints =
+              currentAction === "add"
+                ? team.points + amount
+                : Math.max(0, team.points - amount); // Don't go below 0
+            return { ...team, points: newPoints };
+          }
+          return team;
+        });
+
+        // Clear selection after action
+        selectedTeams.clear();
+
+        // Close modal and refresh
+        closeModalFn();
+        renderTeams();
+
+        // Show success message
+        alert(
+          `Successfully ${currentAction === "add" ? "added" : "subtracted"} ${amount} points ${currentAction === "add" ? "to" : "from"} selected teams`,
+        );
+      }
+
+      // Event Listeners
+      addPointsBtn.addEventListener("click", () => openModal("add"));
+      subtractPointsBtn.addEventListener("click", () => openModal("subtract"));
+      bulkAddBtn.addEventListener("click", () => openModal("add"));
+
+      confirmPointsBtn.addEventListener("click", handlePointsAction);
+      closeModal.addEventListener("click", closeModalFn);
+      cancelModalBtn.addEventListener("click", closeModalFn);
+
+      // Close modal when clicking outside
+      pointsModal.addEventListener("click", (e) => {
+        if (e.target === pointsModal) {
+          closeModalFn();
+        }
+      });
+
+      // Enter key in input
+      pointAmount.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          handlePointsAction();
+        }
+      });
+
+      // Initialize
+      renderTeams();
+
+      // Check for newly added team from sessionStorage (if coming from add-team page)
+      const newTeam = sessionStorage.getItem("newTeam");
+      if (newTeam) {
+        const team = JSON.parse(newTeam);
+        teams.push(team);
+        sessionStorage.removeItem("newTeam");
+        renderTeams();
+      }
+    </script>
+  </body>
+</html>
